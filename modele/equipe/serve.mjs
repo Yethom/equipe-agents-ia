@@ -29,4 +29,7 @@ createServer(async (req, res) => {
     res.writeHead(200, {'Content-Type': TYPES[extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'});
     res.end(corps);
   } catch { res.writeHead(404, {'Content-Type': 'text/plain; charset=utf-8'}); res.end('Introuvable'); }
+}).on('error', e => {
+  console.error(e.code === 'EADDRINUSE' ? `Le port ${PORT} est déjà pris : arrête l’autre tableau, ou change « port » dans tickets.json.` : e.message);
+  process.exit(1);
 }).listen(PORT, '127.0.0.1', () => console.log(`Tableau des tickets : http://127.0.0.1:${PORT}`));

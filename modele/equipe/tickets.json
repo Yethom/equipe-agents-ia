@@ -50,6 +50,7 @@
       "metrique": "Visiteurs qui réservent, sur 100 visiteurs",
       "effort": "1 demi-journée",
       "risque": "Bas : il faut penser à mettre la liste à jour",
+      "spec": "docs/specs/2026-12-16-composition-du-panier.md",
       "dates": {"cree": "2026-12-12", "propose": "2026-12-16"}
     },
     {

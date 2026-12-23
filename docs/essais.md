@@ -19,7 +19,9 @@ par modèle et par ticket, soit 4 passages.
 **Décision.** Le QA tourne avec Sonnet. Les deux modèles ont raté les mêmes 2 défauts, et tous deux ont classé « non bloquant » un défaut que
 le testeur d'origine jugeait bloquant. C'est aussi pour ça que la mise en ligne reste une décision humaine.
 
-**Limites.** 2 tickets, 1 passage par réglage. L'essai prévu était plus long ; je l'ai arrêté après ces 4 passages.
+**Limites.** 2 tickets, 1 passage par réglage. L'essai prévu était plus long ; je l'ai arrêté après ces 4 passages. L'effort n'était forcé que
+pour Sonnet. Les deux testeurs du premier ticket partageaient la même session de navigateur et se sont déconnectés l'un l'autre. Enfin,
+`model: sonnet` désigne le Sonnet du moment, pas forcément la version essayée.
 
 ## 2. Une grille de questions pour le designer ? (21 décembre 2026)
 
@@ -37,4 +39,5 @@ le testeur d'origine jugeait bloquant. C'est aussi pour ça que la mise en ligne
 
 **Décision.** Grille abandonnée. Elle déplaçait l'attention plus qu'elle ne l'élargissait : 3 problèmes gagnés, 4 perdus.
 
-**Limites.** 1 écran, 1 passage par réglage. L'écart sur la deuxième condition tient à un seul problème.
+**Limites.** 1 écran, 1 passage par réglage. L'écart sur la deuxième condition tient à un seul problème. Le second passage a
+vu les noms des scripts laissés par le premier, sans les ouvrir.

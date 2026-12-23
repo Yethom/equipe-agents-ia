@@ -19,7 +19,7 @@ Une page web locale. **`tickets.json` est la source de vérité.**
 ## Un ticket
 
 En tête du fichier : `projet` (titre du tableau), `depot` (`compte/dépôt` GitHub, pour les liens des commits, facultatif), `port`, `majLe`,
-`majPar`, `contexte`, `nePasFaire`, puis `tickets`. Les commentaires ci-dessous sont là pour expliquer : le vrai fichier n'en accepte pas.
+`majPar`, `contexte` (texte : faits et chiffres utiles au PO, non affiché), `nePasFaire` (liste de phrases, tenue par le PO), puis `tickets`. Les commentaires ci-dessous sont là pour expliquer : le vrai fichier n'en accepte pas.
 
 ```jsonc
 {

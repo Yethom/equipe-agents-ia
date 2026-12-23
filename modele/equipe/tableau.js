@@ -140,7 +140,7 @@ async function charger() {
     if (texte === signature) return;
     signature = texte; donnees = JSON.parse(texte); rendre();
   } catch (e) {
-    $('maj').textContent = 'Impossible de lire tickets.json : lancer « node equipe/serve.mjs ».';
+    $('maj').textContent = 'Impossible d’afficher les tickets : vérifie que « node equipe/serve.mjs » tourne, puis lance « node equipe/check.mjs ».';
   }
 }
 $('cherche').addEventListener('input', () => donnees && rendre());

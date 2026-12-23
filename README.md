@@ -4,10 +4,10 @@
 > UX designer, while the main session plays the developer. The agents propose, a human decides twice per ticket: before any code, and before
 > release. The instructions are in French, the only language I have tested them in.
 
-Je suis Thomas Lizin, Product Owner. Sur mes projets perso, un agent IA tient le backlog. Voici les consignes que j'utilise, nettoyées de tout
-ce qui est propre à mes projets, avec un exemple fictif. Version du 23 décembre 2026.
+Je suis Thomas Lizin, Product Owner. Sur mes projets perso, un agent IA tient le backlog. Voici une version
+adaptée des consignes que j'utilise, sans ce qui est propre à mes projets, avec un exemple fictif. Version du 23 décembre 2026.
 
-![Tableau des tickets d'un projet fictif, Les Paniers du mardi, avec sept colonnes de Idées à En ligne](captures/tableau.png)
+![Tableau des tickets d'un projet fictif. Sept colonnes : Idées, À faire, Proposé, Accepté, Codé, Testé, En ligne. Deux tickets sont marqués « En attente de décision » : un dans Proposé, un dans Testé.](captures/tableau.png)
 
 *« Les Paniers du mardi » est un projet inventé pour l'exemple.*
 
@@ -21,17 +21,16 @@ Cette méthode remet un cadre : un backlog, des critères d'acceptation, un test
 | Rôle | Ce qu'il fait | Ce qu'il ne fait pas |
 | --- | --- | --- |
 | **PO** ([consignes](modele/agents/po.md)) | juge les idées, écrit les specs, priorise, propose une seule chose à la fois | coder |
-| **Dev** (la session principale) | code et teste ce qui est accepté | choisir le sujet |
+| **Dev** (la conversation Claude Code où tu écris) | code et teste ce qui est accepté | choisir le sujet |
 | **QA** ([consignes](modele/agents/qa.md)) | essaie de casser, vérifie chaque critère | corriger le code |
 | **UX** ([consignes](modele/agents/ux.md)) | mesure contrastes, tailles et lisibilité, propose | changer l'écran |
 
 ## Les 2 validations
 
-```text
-Idée → le PO propose → VALIDATION 1 → code → QA et UX → VALIDATION 2 → en ligne
-                       Accepter /                        Mettre en ligne /
-                       Refuser                           Pas maintenant
-```
+1. Une idée arrive. Le PO la juge et propose un ticket.
+2. **Validation 1, avant le code** : « Accepter » ou « Refuser ».
+3. Le dev code, puis le QA vérifie, et l'UX si un écran change.
+4. **Validation 2, avant la mise en ligne** : « Mettre en ligne » ou « Pas maintenant ».
 
 Entre les deux, l'équipe avance sans poser de question. Les prix, les promesses écrites, les envois à de vraies personnes et l'argent réel
 reviennent toujours à l'humain, même dans un ticket accepté. Le détail est dans [la boucle « au travail »](modele/au-travail/SKILL.md).
@@ -39,7 +38,10 @@ reviennent toujours à l'humain, même dans un ticket accepté. Le détail est d
 ## Le PO peut dire non
 
 Mes idées passent par le PO comme les autres. Il peut les retenir, les réduire, les mettre de côté ou les déconseiller, avec ses raisons. Je
-garde le dernier mot, mais je dois d'abord lire l'objection. Dans l'exemple, le ticket PM-5 montre une idée du décideur qui n'est pas passée.
+garde le dernier mot, mais je dois d'abord lire l'objection. Dans l'exemple, le décideur voulait un programme de
+fidélité (ticket PM-5, refusé). Réponse du PO :
+
+> Les clients réservent déjà presque chaque semaine : les points offriraient des paniers sans en vendre plus.
 
 ## Mesurer avant de changer
 
@@ -50,7 +52,8 @@ Je change l'équipe après un petit essai. Un essai a changé le modèle du test
 
 Il faut [Claude Code](https://code.claude.com/docs), [Node.js](https://nodejs.org) (essayé avec la version 26) et Git.
 
-**1. Voir l'exemple**, depuis ce dossier :
+**1. Voir l'exemple.** Sur cette page GitHub, clique sur « Code », puis « Download ZIP », et décompresse le fichier. Ouvre un terminal dans le
+dossier obtenu (celui qui contient `README.md`), puis lance :
 
 ```
 node modele/equipe/serve.mjs
@@ -67,7 +70,7 @@ Ouvre l'adresse affichée. `Ctrl + C` pour arrêter.
 | `equipe/` (tout le dossier) | `equipe/` |
 
 Dans ton projet, remplace ensuite `equipe/tickets.json` (l'exemple) par `equipe/tickets-vide.json`, en le renommant `tickets.json`.
-La spec d'exemple dans `modele/docs/specs/` est là pour montrer le format : inutile de la copier.
+Les specs d'exemple dans `modele/docs/specs/` sont là pour montrer le format : inutile de les copier.
 
 **3. Remplir les `{{…}}`**, à la main ou en demandant à Claude Code : « Lis mon projet et remplace les `{{…}}` dans `.claude/` et `equipe/`.
 Pose-moi les questions nécessaires. »
@@ -87,7 +90,7 @@ Pose-moi les questions nécessaires. »
 
 **5. Démarrer** : ouvre une nouvelle session Claude Code dans ton projet, donne une idée, puis écris « au travail ».
 
-Pour commencer plus petit, prends seulement le PO et le tableau.
+Pour commencer plus petit, copie seulement `po.md` et `equipe/`, puis demande : « Demande au PO de choisir le prochain ticket. »
 
 Dans ton entreprise, vérifie d'abord quels outils IA et quelles données tu as le droit d'utiliser.
 
