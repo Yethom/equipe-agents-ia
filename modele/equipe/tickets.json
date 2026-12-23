@@ -1,0 +1,94 @@
+{
+  "projet": "Les Paniers du mardi (exemple fictif)",
+  "port": 4175,
+  "majLe": "2026-12-23T09:00:00.000Z",
+  "majPar": "PO",
+  "contexte": "EXEMPLE FICTIF : une maraîchère inventée prend ses réservations de paniers de légumes sur une petite page web. Aucun chiffre ni aucun retour n'est réel.",
+  "nePasFaire": [
+    "Application mobile : la page web suffit tant que les clients réservent une fois par semaine (exemple fictif)."
+  ],
+  "tickets": [
+    {
+      "id": "PM-1",
+      "titre": "Réserver un panier en ligne",
+      "statut": "en-ligne",
+      "type": "equipe",
+      "qui": "PO",
+      "resume": "Le client choisit un petit ou un grand panier et laisse son nom. Avant, tout passait par des messages à recopier.",
+      "metrique": "Réservations faites sur la page, par semaine",
+      "effort": "2 demi-journées",
+      "risque": "Moyen : noms de clients enregistrés",
+      "verdicts": {"qa": "Prêt au 2e passage : une réservation vide était acceptée au 1er", "ux": "Favorable, bouton agrandi à 44 px"},
+      "dates": {"cree": "2026-12-01", "propose": "2026-12-01", "accepte": "2026-12-01", "code": "2026-12-02", "teste": "2026-12-03", "enLigne": "2026-12-03", "relireLe": "2027-01-05"}
+    },
+    {
+      "id": "PM-2",
+      "titre": "Annuler sa réservation soi-même",
+      "statut": "teste",
+      "type": "equipe",
+      "qui": "dev",
+      "attenteDecision": true,
+      "question": "Je mets en ligne ?",
+      "resume": "Un lien dans la confirmation permet d'annuler jusqu'au lundi midi, pour préparer le bon nombre de paniers.",
+      "metrique": "Paniers préparés mais jamais retirés, par semaine",
+      "effort": "1 demi-journée",
+      "risque": "Bas",
+      "gardeFous": ["Heure limite d'annulation écrite sur la page : décideur"],
+      "spec": "docs/specs/2026-12-10-annuler-reservation.md",
+      "verdicts": {"qa": "Prêt : 6 critères sur 6"},
+      "dates": {"cree": "2026-12-08", "propose": "2026-12-10", "accepte": "2026-12-10", "code": "2026-12-14", "teste": "2026-12-15"}
+    },
+    {
+      "id": "PM-3",
+      "titre": "Voir la composition du panier avant de réserver",
+      "statut": "propose",
+      "type": "equipe",
+      "qui": "PO",
+      "attenteDecision": true,
+      "question": "J'accepte cette proposition ?",
+      "resume": "Une liste de légumes mise à jour chaque vendredi, au-dessus du bouton de réservation.",
+      "metrique": "Visiteurs qui réservent, sur 100 visiteurs",
+      "effort": "1 demi-journée",
+      "risque": "Bas : il faut penser à mettre la liste à jour",
+      "dates": {"cree": "2026-12-12", "propose": "2026-12-16"}
+    },
+    {
+      "id": "PM-4",
+      "titre": "Rappel la veille du retrait",
+      "statut": "a-faire",
+      "type": "equipe",
+      "qui": "PO",
+      "priorite": 1,
+      "resume": "Un e-mail le lundi soir aux clients qui ont réservé.",
+      "metrique": "Paniers oubliés, par semaine",
+      "effort": "1 demi-journée",
+      "gardeFous": ["Envoi à des personnes réelles : décideur"],
+      "dates": {"cree": "2026-12-12"}
+    },
+    {
+      "id": "PM-5",
+      "titre": "Un programme de fidélité avec des points",
+      "statut": "refuse",
+      "type": "equipe",
+      "qui": "PO",
+      "resume": "Idée du décideur : un point par panier, le dixième offert.",
+      "effort": "4 demi-journées",
+      "dates": {"cree": "2026-12-09", "refuse": "2026-12-09"},
+      "notes": "Déconseillé par le PO, et le décideur a suivi. Les clients réservent déjà presque chaque semaine : les points offriraient des paniers sans en vendre plus. À reproposer seulement si les réservations baissent."
+    },
+    {
+      "id": "PM-6",
+      "titre": "Payer en ligne",
+      "statut": "pause",
+      "type": "equipe",
+      "qui": "PO",
+      "condition": "Au moins 5 paniers réservés et non payés sur un mois.",
+      "resume": "Régler son panier au moment de réserver, au lieu de payer sur place.",
+      "metrique": "Paniers non payés, par mois",
+      "effort": "3 demi-journées",
+      "risque": "Haut : argent réel",
+      "gardeFous": ["Argent réel : décideur"],
+      "dates": {"cree": "2026-12-05", "pause": "2026-12-09"}
+    }
+  ]
+}

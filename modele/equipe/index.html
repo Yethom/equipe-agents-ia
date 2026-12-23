@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tickets de l'équipe</title>
+<link rel="stylesheet" href="tableau.css">
+</head>
+<body>
+<header class="entete">
+  <div>
+    <h1 id="titre">Tickets de l'équipe</h1>
+    <p class="doux" id="maj">Chargement…</p>
+  </div>
+  <div class="compteurs" id="compteurs"></div>
+</header>
+<main>
+  <details class="attente" id="attente" hidden>
+    <summary id="attente-titre">Ce qui t'attend</summary>
+    <ul id="attente-liste"></ul>
+  </details>
+  <div class="filtres">
+    <label>Chercher <input type="search" id="cherche" placeholder="titre, résumé, commit…"></label>
+    <label>Qui <select id="qui"><option value="">Tout le monde</option></select></label>
+  </div>
+  <div class="tableau" id="tableau"></div>
+  <details class="autres" id="cote" hidden>
+    <summary id="cote-titre">Mis de côté</summary>
+    <p class="doux">Pas maintenant, avec la condition pour y revenir.</p>
+    <div class="cartes" id="cote-liste"></div>
+  </details>
+  <details class="autres" id="refuses" hidden>
+    <summary id="refuses-titre">Refusés</summary>
+    <div class="cartes" id="refuses-liste"></div>
+  </details>
+  <details class="autres" id="ne-pas-faire">
+    <summary>Ce que l'équipe ne fait pas maintenant</summary>
+    <ul id="ne-pas-faire-liste"></ul>
+  </details>
+</main>
+<dialog id="detail" aria-labelledby="detail-titre">
+  <form method="dialog" class="fermer"><button aria-label="Fermer">×</button></form>
+  <div id="detail-corps"></div>
+</dialog>
+<script src="tableau.js"></script>
+</body>
+</html>
