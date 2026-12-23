@@ -48,7 +48,7 @@ export function verifier(doc, existe = p => existsSync(join(RACINE, p))) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let doc, err;
-  try { doc = JSON.parse(readFileSync(join(ICI, 'tickets.json'), 'utf8')); err = verifier(doc); } catch (e) { err = ['fichier illisible : ' + e.message]; }
+  try { doc = JSON.parse(readFileSync(join(ICI, 'tickets.json'), 'utf8').replace(/^\uFEFF/, '')); err = verifier(doc); } catch (e) { err = ['fichier illisible : ' + e.message]; }
   if (err.length) { console.error('equipe/tickets.json :\n- ' + err.join('\n- ')); process.exit(1); }
   console.log(`equipe/tickets.json : ${doc.tickets.length} ticket(s), rien à signaler.`);
 }

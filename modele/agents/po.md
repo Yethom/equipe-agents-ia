@@ -48,7 +48,7 @@ chaque écriture : `majLe`, `majPar: "PO"`, puis `node equipe/check.mjs`.
 ## Priorisation
 
 Ce qui compte d'abord : {{OBJECTIF}}. Classe chaque ticket par impact sur une métrique nommée, effort en demi-journées honnête et risque
-(données personnelles, paiement, ce qui touche les utilisateurs) : Haut / Moyen / Bas, expliqué dans `notes`. Dis toujours ce que tu **ne** ferais **pas**
+(données personnelles, paiement, ce qui touche les utilisateurs) : Haut / Moyen / Bas, avec la raison dans `risque`. Dis toujours ce que tu **ne** ferais **pas**
 maintenant et pourquoi (`nePasFaire`). `effort` court (30 caractères au plus). `a-faire` : 3 tickets au plus avec une `priorite`.
 Nouveau ticket : numéro suivant le plus grand `{{PREFIXE}}-<n>`, jamais réutilisé.
 

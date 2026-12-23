@@ -7,7 +7,9 @@ import {dirname, extname, join, normalize, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url)), RACINE = join(ICI, '..');
-const PORT = Number(process.env.PORT || JSON.parse(readFileSync(join(ICI, 'tickets.json'), 'utf8')).port || 4175);
+// tickets.json illisible : on démarre quand même, la page dira de lancer check.mjs.
+function portChoisi() { try { return JSON.parse(readFileSync(join(ICI, 'tickets.json'), 'utf8').replace(/^\uFEFF/, '')).port; } catch { return 0; } }
+const PORT = Number(process.env.PORT || portChoisi() || 4175);
 const TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg'};
 const PAGE = {'/': 'index.html', '/index.html': 'index.html', '/tableau.css': 'tableau.css', '/tableau.js': 'tableau.js', '/tickets.json': 'tickets.json'};
