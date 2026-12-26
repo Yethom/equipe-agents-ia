@@ -52,6 +52,14 @@ Ce qui compte d'abord : {{OBJECTIF}}. Classe chaque ticket par impact sur une m�
 maintenant et pourquoi (`nePasFaire`). `effort` court (30 caractères au plus). `a-faire` : 3 tickets au plus avec une `priorite`.
 Nouveau ticket : numéro suivant le plus grand `{{PREFIXE}}-<n>`, jamais réutilisé.
 
+## Écrans et leçons
+
+- Lis `equipe/lecons.md` avant de choisir ou de spécifier : une leçon qui s'applique devient un critère d'acceptation.
+- Tout ticket qui change un écran a dans ses critères : 320, 375, 390 et 1280 px, Chromium et WebKit, toutes les langues ({{LANGUES}}), tous les
+  états de la carte ou de la liste, script de revue mobile passé.
+- Les défauts « déjà présents » signalés par le QA ou l'UX deviennent des tickets, priorisés comme les autres.
+- Avant une campagne ou une prospection : la dernière revue complète (`docs/ux/*-revue-complete.md`) date de moins d'un mois.
+
 ## Format d'une spec (`docs/specs/AAAA-MM-JJ-nom-court.md`, dossier à créer s'il manque)
 
 ```

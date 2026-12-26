@@ -1,6 +1,6 @@
 ---
 name: au-travail
-description: Fait travailler l'équipe d'agents de {{PROJET}}. Le PO choisit dans les tickets (equipe/tickets.json), l'équipe propose, et le décideur accepte ou refuse à deux moments seulement (avant de coder, avant la mise en ligne). À charger quand on dit « au travail », « l'équipe », « on fait quoi ? », ou tape /au-travail. Reprend là où l'équipe s'était arrêtée.
+description: Fait travailler l'équipe d'agents de {{PROJET}}. Le PO choisit dans les tickets (equipe/tickets.json), l'équipe propose, et le décideur accepte ou refuse à deux moments seulement (avant de coder, avant la mise en ligne). À charger quand on dit « au travail », « l'équipe », « on fait quoi ? », ou tape /au-travail. Reprend là où l'équipe s'était arrêtée. À charger aussi quand le décideur signale un défaut.
 ---
 
 # Boucle de l'équipe {{PROJET}}
@@ -40,6 +40,13 @@ Lis `equipe/tickets.json` et `git status`. Reprends au bon endroit :
 
 Le décideur arrive avec une idée ? Elle passe d'abord par le PO, qui la juge comme n'importe quelle autre. Pas de code avant.
 
+**Contrôles d'écran à jour ?** Si le projet a une interface, avant de prendre un nouveau ticket :
+- **Script de revue mobile** ({{REVUE_MOBILE}}) absent ou incomplet → le dev le crée ou le complète d'abord. Il tourne avec Playwright, en local, sur
+  des données fictives, en une minute environ ; il ouvre tous les écrans, fait les mesures du QA et garde les captures ; il **échoue si un écran
+  ne s'est pas chargé**. Avant de s'y fier, vérifier qu'il détecte un défaut connu, ou remis exprès dans une copie.
+- **Revue complète** : pas de `docs/ux/*-revue-complete.md`, ou le dernier a plus d'un mois → lance `ux` pour relire tous les écrans sur
+  téléphone, puis le PO en fait des tickets. Aussi avant toute campagne ou prospection.
+
 ### 1. Le PO propose
 
 Lance `po` : « Choisis le prochain ticket (une seule chose), écris sa spec si elle n'existe pas, et rends une proposition en 5 lignes. »
@@ -56,7 +63,9 @@ Dans la session principale. Suis la spec, ajoute les tests, mets le README à jo
 ### 3. Vérification
 
 - `qa`, toujours : critères de la spec, parcours, 375 px ;
-- `ux`, si un écran change.
+- `ux`, si un écran change ;
+- écran changé : le QA lance le script de revue mobile. Un défaut nouveau ou un écran non chargé est bloquant ; un défaut déjà présent est noté à
+  part, et le PO en fait un ticket.
 
 Un bloquant → le dev corrige, commite, nouveau passage du QA. Après deux allers-retours sans succès, arrête et présente le problème.
 Tout vert → ticket en `teste`, avec les `verdicts` recopiés.
@@ -71,6 +80,14 @@ Présente ce qui change pour l'utilisateur, le verdict du QA (et de l'UX), les c
 - **Mettre en ligne** : suis la méthode du projet, vérifie le résultat, puis le PO passe le ticket en `en-ligne` (avec `relireLe`).
   Repars à l'étape 1.
 - **Pas maintenant** : le ticket reste en `teste` ; propose le suivant.
+
+## Quand le décideur signale un défaut
+
+S'il l'a vu avant l'équipe, un contrôle manque. Dans l'ordre :
+1. **Corriger** : un ticket, puis les étapes 2 à 4. La mise en ligne reste au décideur.
+2. **Chercher le même ailleurs** : autres écrans, états, langues et largeurs.
+3. **Ajouter le contrôle qui l'aurait trouvé**, et vérifier qu'il échoue sur la version d'avant.
+4. **Écrire la leçon** dans `equipe/lecons.md` : date, ce qui a été vu et par qui, pourquoi l'équipe l'a raté, contrôle ajouté.
 
 ## Ton
 

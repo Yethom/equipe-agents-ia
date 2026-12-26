@@ -42,3 +42,8 @@ En tête du fichier : `projet` (titre du tableau), `depot` (`compte/dépôt` Git
   "notes": "…"
 }
 ```
+
+## Leçons (`equipe/lecons.md`)
+
+Une leçon = la date, ce qui a été vu et par qui, pourquoi l'équipe l'a raté, le contrôle ajouté. Le PO, le QA et l'UX la lisent avant de
+travailler ; le dev l'écrit, le QA et l'UX proposent le texte.

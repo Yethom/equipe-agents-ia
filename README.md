@@ -5,7 +5,7 @@
 > release. The instructions are in French, the only language I have tested them in.
 
 Je suis Thomas Lizin, Product Owner. Sur mes projets perso, un agent IA tient le backlog. Voici une version
-adaptée des consignes que j'utilise, sans ce qui est propre à mes projets, avec un exemple fictif. Version du 23 décembre 2026.
+adaptée des consignes que j'utilise, sans ce qui est propre à mes projets, avec un exemple fictif. Version du 26 décembre 2026.
 
 ![Tableau des tickets d'un projet fictif. Sept colonnes : Idées, À faire, Proposé, Accepté, Codé, Testé, En ligne. Deux tickets sont marqués « En attente de décision » : un dans Proposé, un dans Testé.](captures/tableau.png)
 
@@ -42,6 +42,12 @@ garde le dernier mot, mais je dois d'abord lire l'objection. Dans l'exemple, le 
 fidélité (ticket PM-5, refusé). Réponse du PO :
 
 > Les clients réservent déjà presque chaque semaine : les points offriraient des paniers sans en vendre plus.
+
+## Apprendre des défauts
+
+Un défaut que je vois avant l'équipe veut dire qu'un contrôle manque. L'équipe le corrige, cherche le même ailleurs, ajoute le contrôle qui
+l'aurait trouvé et écrit une [leçon](modele/equipe/lecons.md), relue avant chaque travail. Pour les écrans, le QA s'appuie sur un script de revue
+mobile (Playwright) que l'équipe crée dans chaque projet : il n'est pas fourni ici. L'UX doit aussi relire tous les écrans une fois par mois.
 
 ## Mesurer avant de changer
 
@@ -85,6 +91,8 @@ Pose-moi les questions nécessaires. »
 | `{{PREFIXE}}` | PM (2 à 5 majuscules, pour numéroter les tickets) |
 | `{{TESTS}}` | `npm test` |
 | `{{APERCU}}` | `npm run dev`, puis http://localhost:3000 |
+| `{{LANGUES}}` | français |
+| `{{REVUE_MOBILE}}` | `python tools/revue-mobile.py` (à créer, voir « Apprendre des défauts ») |
 
 **4. Contrôler** : `node equipe/check.mjs` doit répondre « rien à signaler ».
 
